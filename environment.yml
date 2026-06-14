@@ -1,0 +1,9 @@
+name: bloom-filter-project
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - matplotlib
+  - pandas
+  - pytest
+  - jupyter
