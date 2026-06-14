@@ -54,3 +54,34 @@ def check_item(bloom, item):
             return False
 
     return True
+
+
+def count_set_bits(bloom):
+    return sum(bloom["bit_array"])
+
+
+def estimate_false_positive_rate(bloom):
+    k = bloom["number_of_hashes"]
+    m = bloom["size"]
+    n = bloom["items_added"]
+
+    return (1 - math.exp((-k * n) / m)) ** k
+
+
+def memory_bits(bloom):
+    return bloom["size"]
+
+
+def memory_bytes(bloom):
+    return bloom["size"] / 8
+
+
+def get_info(bloom):
+    return {
+        "expected_items": bloom["expected_items"],
+        "false_positive_rate": bloom["false_positive_rate"],
+        "size_bits": bloom["size"],
+        "number_of_hashes": bloom["number_of_hashes"],
+        "items_added": bloom["items_added"],
+        "set_bits": count_set_bits(bloom),
+    }
