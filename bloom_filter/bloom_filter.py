@@ -35,3 +35,22 @@ def create_bloom_filter(expected_items, false_positive_rate):
     }
 
     return bloom
+
+
+def add_item(bloom, item):
+    positions = generate_hashes(item, bloom["number_of_hashes"], bloom["size"])
+
+    for position in positions:
+        bloom["bit_array"][position] = 1
+
+    bloom["items_added"] = bloom["items_added"] + 1
+
+
+def check_item(bloom, item):
+    positions = generate_hashes(item, bloom["number_of_hashes"], bloom["size"])
+
+    for position in positions:
+        if bloom["bit_array"][position] == 0:
+            return False
+
+    return True
