@@ -1,0 +1,23 @@
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local system files
+.DS_Store
+Thumbs.db
+
+# HPC output can become large
+hpc/output/*.out
+hpc/output/*.err
+
+# Keep folders, but ignore temporary files
+*.log
