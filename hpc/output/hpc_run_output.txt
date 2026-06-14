@@ -1,0 +1,72 @@
+SLURM_JOB_ID: 10081870
+SLURM_JOB_USER: vsc38851
+SLURM_JOB_ACCOUNT: lp_mindwell_pilot
+SLURM_JOB_NAME: bloom_filter
+SLURM_CLUSTER_NAME: mindwell
+SLURM_JOB_PARTITION: batch_graniterapids
+SLURM_NNODES: 1
+SLURM_NODELIST: m11c05n2
+SLURM_JOB_CPUS_PER_NODE: 1
+Date: Sun Jun 14 07:28:31 CEST 2026
+Walltime: 00-00:15:00
+========================================================================
+Bloom Filter HPC Benchmark
+Bilal Malik — Concepts of Data Science 2025-2026
+
+============================================================
+EXPERIMENT 1 — Insert and search time
+============================================================
+n=1000 | insert=0.0076s | search_present=0.0074s | search_missing=0.0072s | size_bits=9586 | k=7
+n=5000 | insert=0.0371s | search_present=0.0368s | search_missing=0.0358s | size_bits=47926 | k=7
+n=10000 | insert=0.0751s | search_present=0.074s | search_missing=0.0721s | size_bits=95851 | k=7
+n=20000 | insert=0.1491s | search_present=0.1471s | search_missing=0.1433s | size_bits=191702 | k=7
+n=50000 | insert=0.3745s | search_present=0.3698s | search_missing=0.3593s | size_bits=479253 | k=7
+n=100000 | insert=0.755s | search_present=0.7425s | search_missing=0.7207s | size_bits=958506 | k=7
+
+============================================================
+EXPERIMENT 2 — False positive rate as filter fills up
+============================================================
+inserted=500 | measured_fpr=0.0 | formula_estimate=0.0
+inserted=1000 | measured_fpr=0.0 | formula_estimate=0.0
+inserted=2000 | measured_fpr=0.0 | formula_estimate=0.0001
+inserted=3000 | measured_fpr=0.0008 | formula_estimate=0.0007
+inserted=4000 | measured_fpr=0.0028 | formula_estimate=0.0033
+inserted=5000 | measured_fpr=0.011 | formula_estimate=0.01
+inserted=6000 | measured_fpr=0.0216 | formula_estimate=0.0231
+inserted=7500 | measured_fpr=0.0584 | formula_estimate=0.0579
+inserted=10000 | measured_fpr=0.1602 | formula_estimate=0.1574
+inserted=12500 | measured_fpr=0.3036 | formula_estimate=0.2924
+inserted=15000 | measured_fpr=0.4482 | formula_estimate=0.436
+
+============================================================
+EXPERIMENT 3 — Compression rate
+============================================================
+n=1000 | fpr=0.1 | bloom_bits=4793 | raw_bits=80000 | compression=0.0599
+n=1000 | fpr=0.05 | bloom_bits=6236 | raw_bits=80000 | compression=0.078
+n=1000 | fpr=0.01 | bloom_bits=9586 | raw_bits=80000 | compression=0.1198
+n=1000 | fpr=0.001 | bloom_bits=14378 | raw_bits=80000 | compression=0.1797
+n=5000 | fpr=0.1 | bloom_bits=23963 | raw_bits=400000 | compression=0.0599
+n=5000 | fpr=0.05 | bloom_bits=31177 | raw_bits=400000 | compression=0.0779
+n=5000 | fpr=0.01 | bloom_bits=47926 | raw_bits=400000 | compression=0.1198
+n=5000 | fpr=0.001 | bloom_bits=71888 | raw_bits=400000 | compression=0.1797
+n=10000 | fpr=0.1 | bloom_bits=47926 | raw_bits=800000 | compression=0.0599
+n=10000 | fpr=0.05 | bloom_bits=62353 | raw_bits=800000 | compression=0.0779
+n=10000 | fpr=0.01 | bloom_bits=95851 | raw_bits=800000 | compression=0.1198
+n=10000 | fpr=0.001 | bloom_bits=143776 | raw_bits=800000 | compression=0.1797
+n=50000 | fpr=0.1 | bloom_bits=239627 | raw_bits=4000000 | compression=0.0599
+n=50000 | fpr=0.05 | bloom_bits=311762 | raw_bits=4000000 | compression=0.0779
+n=50000 | fpr=0.01 | bloom_bits=479253 | raw_bits=4000000 | compression=0.1198
+n=50000 | fpr=0.001 | bloom_bits=718880 | raw_bits=4000000 | compression=0.1797
+n=100000 | fpr=0.1 | bloom_bits=479253 | raw_bits=8000000 | compression=0.0599
+n=100000 | fpr=0.05 | bloom_bits=623523 | raw_bits=8000000 | compression=0.0779
+n=100000 | fpr=0.01 | bloom_bits=958506 | raw_bits=8000000 | compression=0.1198
+n=100000 | fpr=0.001 | bloom_bits=1437759 | raw_bits=8000000 | compression=0.1797
+
+============================================================
+EXPERIMENT 4 — Performance across data types
+============================================================
+Words | insert=0.0371s | search=0.0369s | fpr=0.009
+DNA sequences | insert=0.0369s | search=0.0367s | fpr=0.0112
+Random strings | insert=0.0369s | search=0.0367s | fpr=0.009
+
+All experiments finished.
